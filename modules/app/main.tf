@@ -1,20 +1,3 @@
-variable "name_prefix"   { type = string }
-variable "instance_type" { type = string }
-variable "subnet_id"     { type = string }
-variable "vpc_id"        { type = string }
-variable "allowed_cidrs" { type = list(string) }
-variable "tags"          { type = map(string) }
-variable "env"          { type = string }
-
-data "aws_ami" "amazon_linux" {
-  most_recent = true
-  owners      = ["137112412989"] # Amazon
-  filter {
-    name   = "name"
-    values = ["al2023-ami-*-x86_64"]
-  }
-}
-
 resource "aws_security_group" "web" {
   name        = "${var.name_prefix}-web-sg"
   vpc_id      = var.vpc_id
@@ -59,6 +42,3 @@ resource "aws_instance" "web" {
   EOT
   tags = merge(var.tags, { Name = "${var.name_prefix}-web" })
 }
-
-output "instance_id" { value = aws_instance.web.id }
-output "public_ip"   { value = aws_instance.web.public_ip }

@@ -2,7 +2,7 @@ include { path = find_in_parent_folders() }
 
 dependency "vpc" {
   config_path = "../vpc"
-  mock_outputs_allowed_terraform_commands = ["validate", "plan"]
+  mock_outputs_allowed_terraform_commands = ["validate", "plan", "init"]
   mock_outputs = {
     vpc_id             = "vpc-000000"
     public_subnet_ids  = ["subnet-0001", "subnet-0002"]
