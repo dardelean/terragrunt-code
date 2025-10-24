@@ -22,7 +22,7 @@ inputs = {
   name_prefix    = "demo-dev"
   instance_type  = "t3.micro"
   # Put the instance in the 1st public subnet:
-  subnet_id      = dependency.vpc.outputs.public_subnet_ids
+  subnet_id      = dependency.vpc.outputs.public_subnet_ids[0]
   vpc_id         = dependency.vpc.outputs.vpc_id
   allowed_cidrs  = ["0.0.0.0/0"]  # SSH/HTTP demo
   env   = "dev"
